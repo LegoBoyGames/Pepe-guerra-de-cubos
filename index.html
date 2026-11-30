@@ -1,1 +1,137 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>PEPE — Guerra de cubos</title><style>*{box-sizing:border-box}body{margin:0;background:#101923;color:white;font:15px system-ui;overflow:hidden;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#game{position:fixed;inset:0;height:100dvh}button{background:#263f56;color:white;border:1px solid #ffffff66;border-radius:12px;padding:12px;font-weight:bold;touch-action:none}#menu,#end{position:absolute;inset:0;background:linear-gradient(135deg,#39271bea,#102e48ee);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:auto}#cards{display:flex;gap:12px;width:min(90%,550px)}.card{flex:1;min-width:0;border:1px solid #ffffff55;border-radius:12px;overflow:hidden;padding-bottom:12px;background:#172333}.card canvas{height:180px}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud button,#stick{pointer-events:auto}#stick{position:absolute;bottom:24px;left:24px;width:130px;height:130px;border-radius:50%;background:#10203088;border:2px solid #ffffff88;touch-action:none}#knob{position:absolute;left:40px;top:40px;width:46px;height:46px;background:#ffffffbb;border-radius:50%}#jump,#fire{position:absolute;right:24px;border-radius:50%;width:80px;height:80px}#jump{bottom:120px}#fire{bottom:24px;background:#a43d2e}#full{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5}#stats{position:absolute;top:55px;left:12px;background:#101923bb;padding:10px;border-radius:8px}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px}#end{display:none}#note{font-size:12px;max-width:85%}h1{margin:8px} #target{position:absolute;top:55%;left:50%;transform:translateX(-50%);background:#101923bb;padding:5px} </style><div id="game"><canvas id="view"></canvas><div id="menu"><small>UNIVERSO DE PEPE</small><h1>MUNDO DESTRUCTIBLE 6.1</h1><p>Elige tu ejército</p><div id="cards"><div class="card"><canvas id="pr"></canvas><h3>PEPE</h3><button id="rock">Martillo de magma</button></div><div class="card"><canvas id="pa"></canvas><h3>AURORA</h3><button id="ai">Cañón de plasma</button></div></div><p>500 PV · 5 oleadas · Joystick multitáctil</p><p style="font-size:12px">Mando: stick izquierdo mueve · derecho mira · A/✕ salta · RT/R2 ataca · LT/L2 mina · Y/△ poder</p><div id="note">Cargando Three.js…</div></div><div id="hud"><div id="stats"></div><div id="cross">+</div><div id="target"></div><div id="stick"><div id="knob"></div></div><button id="jump">↑ SALTAR</button><button id="mine" style="position:absolute;bottom:24px;right:120px;background:#89622f">⛏ ROMPER</button><button id="power" style="position:absolute;bottom:220px;right:24px">✦ PODER</button><button id="fire">⚔ ATACAR</button><button id="back" style="position:absolute;right:12px;top:55px">Menú</button></div><div id="end"><h1 id="result"></h1><button id="again">Volver al menú</button></div><div id="padstatus" style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:10px;max-width:65%;text-align:center;pointer-events:none;background:#101923bb">Mando: conecta y pulsa un botón</div><button id="full">⛶ Pantalla completa</button></div><script src="pepe-6.1.js"></script></html>
+<!DOCTYPE html>
+<html lang="en">
+ <meta charset="utf-8"/>
+ <meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" name="viewport"/>
+ <title data-i18n="title">
+  PEPE — Cube War
+ </title>
+ <style>
+  *{box-sizing:border-box}body{margin:0;background:#101923;color:white;font:15px system-ui;overflow:hidden;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#game{position:fixed;inset:0;height:100dvh}button{background:#263f56;color:white;border:1px solid #ffffff66;border-radius:12px;padding:12px;font-weight:bold;touch-action:none}#menu,#end{position:absolute;inset:0;background:linear-gradient(135deg,#39271bea,#102e48ee);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:auto}#cards{display:flex;gap:12px;width:min(90%,550px)}.card{flex:1;min-width:0;border:1px solid #ffffff55;border-radius:12px;overflow:hidden;padding-bottom:12px;background:#172333}.card canvas{height:180px}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud button,#stick{pointer-events:auto}#stick{position:absolute;bottom:24px;left:24px;width:130px;height:130px;border-radius:50%;background:#10203088;border:2px solid #ffffff88;touch-action:none}#knob{position:absolute;left:40px;top:40px;width:46px;height:46px;background:#ffffffbb;border-radius:50%}#jump,#fire{position:absolute;right:24px;border-radius:50%;width:80px;height:80px}#jump{bottom:120px}#fire{bottom:24px;background:#a43d2e}#full{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5}#stats{position:absolute;top:55px;left:12px;background:#101923bb;padding:10px;border-radius:8px}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px}#end{display:none}#note{font-size:12px;max-width:85%}h1{margin:8px} #target{position:absolute;top:55%;left:50%;transform:translateX(-50%);background:#101923bb;padding:5px} 
+#damageFlash { position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center, transparent 48%, rgba(255,20,20,.04) 68%, rgba(255,20,20,.38) 100%); box-shadow:inset 0 0 35px rgba(255,25,25,.26); z-index:1; }
+#settingsPanel:not([hidden]) { display:flex; }
+#settingsPanel select { max-width:90%; }
+ </style>
+ <div id="game">
+  <canvas id="view">
+  </canvas>
+  <div id="menu">
+   <small data-i18n="universe">
+    PEPE UNIVERSE
+   </small>
+   <h1 data-i18n="heading">
+    DESTRUCTIBLE WORLD 6.8
+   </h1>
+   <p data-i18n="choose">
+    Choose your army
+   </p>
+   <div id="cards">
+    <div class="card">
+     <canvas id="pr">
+     </canvas>
+     <h3>
+      PEPE
+     </h3>
+     <button data-i18n="rock" id="rock">
+      Magma hammer
+     </button>
+    </div>
+    <div class="card">
+     <canvas id="pa">
+     </canvas>
+     <h3>
+      AURORA
+     </h3>
+     <button data-i18n="ai" id="ai">
+      Plasma cannon
+     </button>
+    </div>
+   </div>
+   <p data-i18n="features">
+    500 HP · 5 waves · Multitouch joystick
+   </p>
+   <p data-i18n="padHelp" style="font-size:12px">
+    Controller: left stick moves · right stick looks · A/✕ jumps · RT/R2 attacks · LT/L2 mines · Y/△ power
+   </p>
+   <div data-i18n="loading" id="note">
+    Loading Three.js…
+   </div>
+  </div>
+  <div id="hud">
+   <div id="damageFlash" aria-hidden="true"></div>
+   <div id="stats">
+   </div>
+   <div id="cross">
+    +
+   </div>
+   <div id="target">
+   </div>
+   <div id="stick">
+    <div id="knob">
+    </div>
+   </div>
+   <button data-i18n="jump" id="jump">
+    ↑ JUMP
+   </button>
+   <button data-i18n="mine" id="mine" style="position:absolute;bottom:24px;right:120px;background:#89622f">
+    ⛏ MINE
+   </button>
+   <button data-i18n="power" id="power" style="position:absolute;bottom:220px;right:24px">
+    ✦ POWER
+   </button>
+   <button data-i18n="attack" id="fire">
+    ⚔ ATTACK
+   </button>
+   <button data-i18n="menu" id="back" style="position:absolute;right:12px;top:55px">
+    Menu
+   </button>
+  </div>
+  <div id="end">
+   <h1 id="result">
+   </h1>
+   <button data-i18n="again" id="again">
+    Return to menu
+   </button>
+  </div>
+  <div data-i18n="padWait" id="padstatus" style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:10px;max-width:65%;text-align:center;pointer-events:none;background:#101923bb">
+   Controller: connect and press a button
+  </div>
+  <button data-i18n="full" id="full">
+   ⛶ Fullscreen
+  </button>
+  <button data-i18n="settings" id="settingsOpen" style="position:absolute;top:8px;right:8px;z-index:6">
+   Settings
+  </button>
+  <section hidden="" id="settingsPanel" style="position:absolute;inset:0;z-index:10;background:#101923f5;align-items:center;justify-content:center;flex-direction:column;gap:20px">
+   <h2 data-i18n="settings">
+    Settings
+   </h2>
+   <label data-i18n="language" for="languageSelect">
+    Language
+   </label>
+   <select id="languageSelect" style="padding:12px;font-size:16px">
+    <option data-i18n="auto" value="auto">
+     Browser language (automatic)
+    </option>
+    <option value="en">
+     English
+    </option>
+    <option value="es">
+     Español
+    </option>
+    <option value="fr">
+     Français
+    </option>
+    <option value="zh">
+     简体中文
+    </option>
+   </select>
+   <button data-i18n="close" id="settingsClose">
+    Close
+   </button>
+  </section>
+ </div>
+ <script src="i18n-6.8.js">
+ </script>
+ <script src="pepe-6.8.js">
+ </script>
+</html>
