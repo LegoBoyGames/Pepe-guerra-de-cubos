@@ -10,6 +10,7 @@
 #damageFlash { position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center, transparent 48%, rgba(255,20,20,.04) 68%, rgba(255,20,20,.38) 100%); box-shadow:inset 0 0 35px rgba(255,25,25,.26); z-index:1; }
 #settingsPanel:not([hidden]) { display:flex; }
 #settingsPanel select { max-width:90%; }
+ .settingRow{display:flex;align-items:center;gap:10px;width:min(100%,440px);justify-content:space-between}.settingRow span{flex:1}.settingRow input[type=range]{width: min(35%,150px);touch-action:auto}.settingRow output{min-width:30px;text-align:right}.settingRow input,.settingRow select{accent-color:#4ad4ed}#settingsPanel{touch-action:pan-y}#settingsPanel h2{margin:0 0 6px}#settingsPanel[hidden]{display:none}
  </style>
  <div id="game">
   <canvas id="view">
@@ -19,7 +20,7 @@
     PEPE UNIVERSE
    </small>
    <h1 data-i18n="heading">
-    DESTRUCTIBLE WORLD 6.8
+    DESTRUCTIBLE WORLD 6.9
    </h1>
    <p data-i18n="choose">
     Choose your army
@@ -101,10 +102,19 @@
   <button data-i18n="settings" id="settingsOpen" style="position:absolute;top:8px;right:8px;z-index:6">
    Settings
   </button>
-  <section hidden="" id="settingsPanel" style="position:absolute;inset:0;z-index:10;background:#101923f5;align-items:center;justify-content:center;flex-direction:column;gap:20px">
+  <section hidden="" id="settingsPanel" style="position:absolute;inset:0;z-index:10;background:#101923f5;align-items:center;justify-content:center;flex-direction:column;gap:10px;overflow-y:auto;padding:20px;justify-content:safe center;touch-action:pan-y">
    <h2 data-i18n="settings">
     Settings
    </h2>
+<label class="settingRow"><span data-i18n="musicVolume">Music volume</span><input type="range" id="musicVolume" min="0" max="100" value="35"><output id="musicVolumeValue">35</output></label>
+<label class="settingRow"><span data-i18n="effectsVolume">Sound effects volume</span><input type="range" id="effectsVolume" min="0" max="100" value="65"><output id="effectsVolumeValue">65</output></label>
+<label class="settingRow"><span data-i18n="sensitivity">Camera sensitivity</span><input type="range" id="sensitivity" min="10" max="100" value="50"><output id="sensitivityValue">50</output></label>
+<label class="settingRow"><span data-i18n="moveSpeed">Movement speed</span><input type="range" id="moveSpeed" min="4" max="14" value="9"><output id="moveSpeedValue">9</output></label>
+<label class="settingRow"><span data-i18n="autoJump">Auto jump</span><input type="checkbox" id="autoJump" checked></label>
+<label class="settingRow"><span data-i18n="aimAssist">Aim assist</span><input type="checkbox" id="aimAssist" checked></label>
+<label class="settingRow"><span data-i18n="particles">Visual particles</span><input type="checkbox" id="particles" checked></label>
+<label class="settingRow"><span data-i18n="mute">Mute audio</span><input type="checkbox" id="mute" ></label>
+<label class="settingRow"><span data-i18n="quality">Graphics quality</span><select id="quality"><option value="low" data-i18n="low">Low</option><option value="medium" data-i18n="medium" selected>Medium</option><option value="high" data-i18n="high">High</option></select></label>
    <label data-i18n="language" for="languageSelect">
     Language
    </label>
@@ -128,10 +138,11 @@
    <button data-i18n="close" id="settingsClose">
     Close
    </button>
+   <button id="settingsExit" data-i18n="mainMenu" hidden>Return to main menu</button>
   </section>
  </div>
- <script src="i18n-6.8.js">
+ <script src="i18n-6.9.js">
  </script>
- <script src="pepe-6.8.js">
+ <script src="pepe-6.9.js">
  </script>
 </html>
